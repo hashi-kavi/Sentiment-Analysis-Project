@@ -7,6 +7,7 @@ import numpy as np
 from nltk.stem.porter import PorterStemmer
 from werkzeug.utils import secure_filename
 import os
+from logger import logging
 
 app = Flask(__name__)
 
@@ -41,12 +42,12 @@ try:
         stopwords = set([line.strip() for line in f.readlines()])
     
     model_loaded = True
-    print(f"Model loaded successfully with {len(vocabulary)} vocabulary words")
+    logging.info(f"Model loaded successfully with {len(vocabulary)} vocabulary words")
 except Exception as e:
     model_loaded = False
     vocabulary = []
     stopwords = set()
-    print(f"Warning: Model not loaded - {e}")
+    logging.error(f"Model not loaded - {e}")
 
 # Store analysis history
 analysis_history = []
@@ -119,9 +120,12 @@ def analyze():
     try:
         # Preprocess the text
         processed_text = preprocess_text(text)
+        logging.info(f"Text : {text}")
+        logging.info(f"Preprocessed Text : {processed_text}")
         
         # Vectorize the text
         vectorized_text = vectorizer(processed_text, vocabulary)
+        logging.info(f"Vectorized Text : {vectorized_text}")
         
         # Make prediction
         prediction = model.predict(vectorized_text)[0]
@@ -133,9 +137,11 @@ def analyze():
         except:
             confidence = 85  # Default confidence if not available
         
-        # Map prediction to sentiment (0=negative, 1=positive)
-        sentiment_map = {0: 'Negative', 1: 'Positive'}
+        # Map prediction to sentiment (0=positive, 1=negative)
+        sentiment_map = {0: 'Positive', 1: 'Negative'}
         sentiment = sentiment_map.get(prediction, 'Neutral')
+        
+        logging.info(f"Prediction : {sentiment.lower()}")
         
         # Add to history
         analysis_history.append({
@@ -152,7 +158,7 @@ def analyze():
             'text': text
         })
     except Exception as e:
-        print(f"Error during prediction: {e}")
+        logging.error(f"Error during prediction: {e}")
         return jsonify({
             'error': f'Prediction error: {str(e)}',
             'sentiment': 'Error',
