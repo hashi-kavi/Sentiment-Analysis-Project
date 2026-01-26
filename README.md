@@ -2,11 +2,11 @@
 
 A machine learning project for analyzing sentiment in text data using Natural Language Processing (NLP) techniques.
 
-## 📋 Overview
+## Overview
 
 This project implements a sentiment analysis model that classifies text into different sentiment categories (positive, negative, neutral). The model is trained on sentiment analysis datasets and uses various NLP preprocessing techniques to achieve accurate predictions.
 
-## 🚀 Features
+## Features
 
 - **Text Preprocessing**: Includes tokenization, stopword removal, and text normalization
 - **Machine Learning Model**: Trained sentiment classifier with optimized hyperparameters
@@ -14,7 +14,7 @@ This project implements a sentiment analysis model that classifies text into dif
 - **Jupyter Notebooks**: Interactive notebooks for data exploration and model training
 - **Pre-trained Model**: Ready-to-use model saved in pickle format
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 Sentiment-Analysis-Project/
@@ -38,7 +38,7 @@ Sentiment-Analysis-Project/
 └── .gitignore                   # Git ignore file
 ```
 
-## 🛠️ Installation
+## Installation
 
 ### Prerequisites
 
@@ -73,7 +73,7 @@ Sentiment-Analysis-Project/
    pip install -r requirements.txt
    ```
 
-## 📊 Usage
+## Usage
 
 ### Running the Notebooks
 
@@ -104,14 +104,14 @@ prediction = model.predict([text])
 print(f"Sentiment: {prediction}")
 ```
 
-## 🧪 Model Details
+## Model Details
 
 - **Algorithm**: [Specify your algorithm - e.g., Logistic Regression, Naive Bayes, etc.]
 - **Training Data**: Sentiment analysis dataset from Kaggle
 - **Preprocessing**: Tokenization, stopword removal, lemmatization
 - **Performance Metrics**: [Add your model's accuracy, precision, recall, F1-score]
 
-## 📦 Dependencies
+## Dependencies
 
 Key libraries used in this project:
 - `pandas` - Data manipulation
@@ -121,7 +121,7 @@ Key libraries used in this project:
 - `jupyter` - Interactive notebooks
 - `matplotlib/seaborn` - Data visualization
 
-## 🤝 Contributing
+## Contributing
 
 Contributions are welcome! Please feel free to submit a Pull Request.
 
@@ -131,21 +131,22 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 4. Push to the branch (`git push origin feature/AmazingFeature`)
 5. Open a Pull Request
 
-## 📝 License
+## License
 
 This project is open source and available under the [MIT License](LICENSE).
 
-## 👤 Author
+## Author
 
 **hashi-kavi**
 - GitHub: [@hashi-kavi](https://github.com/hashi-kavi)
 
-## 🙏 Acknowledgments
+## Acknowledgments
 
+- **Original Project**: This project was built following the approach from [dineshpiyasamara's sentiment_analysis_project](https://github.com/dineshpiyasamara/sentiment_analysis_project)
 - Dataset source: Kaggle
 - NLTK for providing comprehensive NLP tools
 - Open-source community for various libraries and tools
 
 ---
 
-⭐ If you find this project helpful, please consider giving it a star on GitHub!
+If you find this project helpful, please consider giving it a star on GitHub!
